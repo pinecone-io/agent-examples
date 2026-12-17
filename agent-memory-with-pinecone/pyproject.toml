@@ -1,0 +1,12 @@
+[project]
+name = "agent-memory-with-pinecone"
+version = "0.1.0"
+description = "Long-term memory for a support agent, one Pinecone namespace per customer"
+requires-python = ">=3.10"
+dependencies = ["pinecone>=10.1.0"]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
