@@ -1,5 +1,7 @@
-__pycache__/
-.venv/
 *.pyc
 .env
+.pgdata/
+.venv/
+__pycache__/
+data/
 results.json

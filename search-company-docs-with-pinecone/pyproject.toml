@@ -1,0 +1,12 @@
+[project]
+name = "search-company-docs-with-pinecone"
+version = "0.1.0"
+description = "Let an agent search a company's help documents: Postgres full-text search against Pinecone, scored on real questions"
+requires-python = ">=3.10,<3.13"
+dependencies = ["pinecone>=10.1.0", "pgserver>=0.1.4", "psycopg[binary]>=3.1"]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
