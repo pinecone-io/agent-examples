@@ -1,0 +1,12 @@
+[project]
+name = "customer-isolated-agent-search"
+version = "0.1.0"
+description = "An agent search tool that can only read the signed-in customer's files, one Pinecone namespace per customer"
+requires-python = ">=3.10"
+dependencies = ["pinecone>=10.1.0"]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
