@@ -1,4 +1,4 @@
-"""Postgres full-text search, written the two ways coding agents wrote it when asked to add document search.
+"""Postgres full-text search, written two standard ways: matching any word or requiring every word.
 
 any_words: match documents containing any word of the question, ranked by ts_rank, titles weighted above body text.
 all_words: websearch_to_tsquery, which requires every word, ranked by ts_rank_cd.

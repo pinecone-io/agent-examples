@@ -1,6 +1,6 @@
 # Let an agent search your company's documents
 
-An agent that answers from your help docs is only as good as the search behind it. When we asked coding agents to add document search to a small Postgres app, they reached for Postgres full-text search every time. This example scores that against Pinecone on 642 real questions, then gives you the search tool to hand your agent.
+An agent that answers from your help docs is only as good as the search behind it. Teams whose data already sits in Postgres usually start with Postgres full-text search. This example scores two standard Postgres full-text queries against Pinecone on 642 real questions, then gives you the search tool to hand your agent.
 
 ## Quickstart
 
@@ -32,7 +32,7 @@ Pinecone by meaning                 537 of 642            0
 Pinecone hybrid                     530 of 642            0
 ```
 
-The two Postgres rows are the two ways coding agents wrote the query. One matches any word of the question (`plainto_tsquery` with its terms joined by OR, ranked by `ts_rank`). The other uses `websearch_to_tsquery`, which requires every word and returned nothing for 402 of the questions. Both weight titles above body text.
+The two Postgres rows test the two standard ways to write a Postgres full-text query. One matches any word of the question (`plainto_tsquery` with its terms joined by OR, ranked by `ts_rank`). The other uses `websearch_to_tsquery`, which requires every word and returned nothing for 402 of the questions. Both weight titles above body text.
 
 Search by meaning found the answer for 109 questions that the better Postgres query missed, such as "I happen to own a Chinese driver license, can I use it" (answered by "Resources for non US citizens"). Postgres found 19 that search by meaning missed. Some hinge on an exact name, like "I'm here for plus loan info?" (answered by "Parent PLUS Loans"). Many are too vague for any method, like "how do I apply?". On this data, merging the two rankings (hybrid) came in just under search by meaning alone. Measure both on your own questions. Raw results are in [`results/top5.json`](results/top5.json).
 

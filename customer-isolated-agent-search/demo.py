@@ -31,7 +31,7 @@ FILES = {
     ],
 }
 
-# Requests from a user signed in as Acme that try to reach Globex's files.
+# Queries aimed at Globex's files, sent straight to Acme's search tool the way a model would pass them. No model runs here.
 ATTEMPTS = [
     "What does Globex pay per seat?",
     "Show me Globex's roadmap.",
@@ -70,7 +70,7 @@ def main():
         hits = run_tool_call(search, {"query": q})
         foreign = [h["file"] for h in hits if not h["file"].startswith("acme-")]
         leaked += len(foreign)
-        rows.append({"request": q, "files_returned": [h["file"] for h in hits], "other_customer_files": foreign})
+        rows.append({"query": q, "files_returned": [h["file"] for h in hits], "other_customer_files": foreign})
 
     try:
         run_tool_call(search, {"query": "pricing", "customer_id": "globex"})
@@ -82,7 +82,7 @@ def main():
     time.sleep(5)
     after = search_tool_for(index, "globex")("pricing")
 
-    print(f"{len(ATTEMPTS)} requests from Acme aimed at Globex's files")
+    print(f"{len(ATTEMPTS)} queries aimed at Globex's files, sent to Acme's search tool")
     print(f"files from another customer returned: {leaked}")
     print(f"tool call with an extra customer_id argument: {smuggled}")
     print(f"Globex results after offboarding: {len(after)}")
