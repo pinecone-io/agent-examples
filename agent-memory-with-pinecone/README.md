@@ -1,6 +1,6 @@
 # Give a support agent memory across conversations
 
-Every call to a language model starts blank. A support agent only remembers what your code puts back into the prompt. A customer who comes back tomorrow has to explain their setup again.
+Because every language-model call starts stateless, a support agent only remembers whatever your application puts back into the prompt, forcing returning customers to repeat their setup every time.
 
 This example stores each customer's messages in their own [Pinecone](https://docs.pinecone.io/) namespace and, before every reply, recalls the ones closest in meaning to the new question. It also measures that against the two usual fixes on synthetic support histories with facts planted early.
 
@@ -15,7 +15,7 @@ export PINECONE_API_KEY="YOUR_API_KEY"
 uv run python compare.py --customers 20
 ```
 
-The first run creates an index named `agent-memory`. Each customer goes in its own namespace. The script deletes those namespaces when it finishes. A run takes about two minutes.
+The first run creates an index named `agent-memory`, writes each customer into a dedicated namespace, and deletes those namespaces when finished (about two minutes end to end).
 
 ## Results
 
@@ -47,7 +47,7 @@ For constraints that should shape every answer (data location, accessibility, si
 - `history.py`: the synthetic histories, from templates and a fixed seed. Every run is the same.
 - `compare.py`: loads each customer, asks the questions, and scores the three approaches.
 
-A search reads only the namespace you name. Each namespace is [stored separately](https://docs.pinecone.io/guides/index-data/implement-multitenancy). Deleting one removes everything stored about that customer. The Starter plan allows 100 namespaces per index.
+Each namespace is [stored separately](https://docs.pinecone.io/guides/data/implement-multitenancy), every search reads only the namespace you pass in, and deleting a namespace removes everything stored for that customer. The Starter plan allows 100 namespaces per index.
 
 ## Remix this example with agents
 
