@@ -1,4 +1,4 @@
-"""MultiDoc2Dial: 488 help-center documents from four US agencies, with real questions labeled by the document that answers them.
+"""MultiDoc2Dial: 488 help-center documents from four US agencies, with questions labeled by the document that answers them.
 
 Each question is the opening line a person typed in a conversation about one document. Released by IBM under Apache 2.0:
 https://doc2dial.github.io/multidoc2dial/

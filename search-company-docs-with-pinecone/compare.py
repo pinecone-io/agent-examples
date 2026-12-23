@@ -1,4 +1,4 @@
-"""Score five ways to search the same help documents on real questions.
+"""Score five ways to search the same help documents on 642 questions.
 
 For each question, a method counts as finding the answer when a passage from the labeled document is in its top 5.
 

@@ -34,7 +34,7 @@ Token counts are characters divided by four, an approximation. The routine messa
 
 ## What recall misses
 
-Six of the eight facts came back for every question about them. Two never did. Both need a step of reasoning rather than a match in meaning:
+Each customer's five facts come from a set of eight. Six of the eight came back for every question about them. Two never did. Both need a step of reasoning rather than a match in meaning:
 
 - "Where can our data be stored?" has to connect to "we have to keep all customer data in the EU".
 - "Is the new inbox layout going to work for everyone?" has to connect to "two of our agents use screen readers".

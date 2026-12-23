@@ -1,6 +1,6 @@
 # Let an agent search your company's documents
 
-An agent that answers from your help docs is only as good as the search behind it. Teams whose data already sits in Postgres usually start with Postgres full-text search. This example scores two standard Postgres full-text queries against Pinecone on 642 real questions, then gives you the search tool to hand your agent.
+An agent that answers from your help docs is only as good as the search behind it. If your data already sits in Postgres, its built-in full-text search is a natural first choice. This example scores two standard Postgres full-text queries against Pinecone on 642 questions from a public dataset, then gives you the search tool to hand your agent.
 
 ## Quickstart
 
@@ -17,7 +17,7 @@ The first run downloads the dataset (7 MB) and loads 2,929 passages into an inde
 
 ## The data
 
-[MultiDoc2Dial](https://doc2dial.github.io/multidoc2dial/) from IBM (Apache 2.0): 488 help-center documents from the DMV, Social Security, Veterans Affairs, and Federal Student Aid. Each question is the first thing a person typed in a conversation about one document, labeled with that document. People wrote them in their own words, such as "My insurance ended so what should i do", which the DMV answers in a page titled "Top 5 DMV Mistakes and How to Avoid Them".
+[MultiDoc2Dial](https://doc2dial.github.io/multidoc2dial/) from IBM (Apache 2.0): 488 help-center documents from the DMV, Social Security, Veterans Affairs, and Federal Student Aid. Each question is the first thing a person typed in a conversation about one document, labeled with that document. Crowd contributors wrote them in their own words for the dataset, such as "I might be in loan trouble", answered by a page titled "Understanding Delinquency and Default".
 
 ## Results
 
@@ -34,7 +34,7 @@ Pinecone hybrid                     530 of 642            0
 
 The two Postgres rows test the two standard ways to write a Postgres full-text query. One matches any word of the question (`plainto_tsquery` with its terms joined by OR, ranked by `ts_rank`). The other uses `websearch_to_tsquery`, which requires every word and returned nothing for 402 of the questions. Both weight titles above body text.
 
-Search by meaning found the answer for 109 questions that the better Postgres query missed, such as "I happen to own a Chinese driver license, can I use it" (answered by "Resources for non US citizens"). Postgres found 19 that search by meaning missed, mostly queries anchored on exact program names like "I'm here for plus loan info?" (answered by "Parent PLUS Loans"). Other misses were too vague for any search engine, such as "how do I apply?". On this dataset, merging both rankings (hybrid) scored slightly under search by meaning alone; test both on your own questions before choosing a default. Raw results are in [`results/top5.json`](results/top5.json).
+Search by meaning found the answer for 109 questions that the better Postgres query missed, such as "I got a traffic ticket, how do I pay it?" (answered by "Traffic Violations Bureau"). Postgres found 19 that search by meaning missed. Some use the page's own words, like "I'm here for plus loan info?" (answered by "Parent PLUS Loans"). Others are too vague to point to one page, like "how do I apply?". On this dataset, merging both rankings (hybrid) scored slightly under search by meaning alone; test both on your own questions before choosing a default. Raw results are in [`results/top5.json`](results/top5.json).
 
 Each question is labeled with one document, though a few could be answered by more than one. That lowers every row by the same rule.
 
